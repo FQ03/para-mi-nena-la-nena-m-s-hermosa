@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Bella Dama</title>
+    <style>
+        body {
+            background-color: #fffaf0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Georgia', serif;
+            overflow: hidden; /* Para que los pétalos no den scroll */
+        }
+
+        /* Contenedor del sobre */
+        .envelope-wrapper {
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: #e6be8a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-radius: 5px;
+        }
+
+        .envelope::after {
+            content: "Tócame 🌹";
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* La carta (oculta al inicio) */
+        .carta {
+            display: none;
+            background-color: white;
+            width: 85%;
+            max-width: 450px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 2px;
+            position: relative;
+            border: 1px solid #f0e6d2;
+            animation: openLetter 1s forwards;
+            z-index: 10;
+        }
+
+        @keyframes openLetter {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .carta::before {
+            content: "";
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid #f5ece0;
+            pointer-events: none;
+        }
+
+        h1 { color: #8b4513; font-size: 1.4rem; text-align: center; margin-bottom: 30px; letter-spacing: 2px; }
+        
+        .contenido { color: #4a4a4a; line-height: 1.8; font-size: 1.1rem; text-align: justify; white-space: pre-wrap; }
+        
+        .firma { margin-top: 40px; text-align: right; color: #8b4513; font-style: italic; }
+        
+        .decoracion { text-align: center; margin-top: 20px; font-size: 1.5rem; }
+
+        /* Estilo de los pétalos */
+        .petal {
+            position: fixed;
+            top: -10%;
+            color: #ffb7c5;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-wrapper" id="envelope" onclick="abrirCarta()">
+        <div class="envelope"></div>
+    </div>
+
+    <div class="carta" id="miCarta">
+        <h1>FELIZ CUMPLEAÑOS</h1>
+        
+        <div class="contenido">Desde que llegaste a mi vida, cada día tiene un brillo diferente🦦❤️. Hoy que celebras un año más, solo puedo agradecerte por ser esa persona increíble que llena mis días de paz y alegría❤️‍🩹. 
+
+Eres mi nena, mi bella dama, y la razón por la que siempre busco ser mejor👑. Admiro tu fuerza, tu inteligencia y esa forma tan única que tienes de ver el mundo.🫡 
+
+Deseo que este nuevo año de vida esté lleno de éxitos, de risas y que sigamos construyendo momentos inolvidables juntos🌟🫂. Te mereces todo lo bonito que el universo tiene para ofrecer💫. 
+
+¡Feliz cumpleaños, mi amor🎂🥳!</div>
+
+        <div class="firma">
+            Con todo mi amor,<br>
+            Tu nene F'Q🦖.
+        </div>
+
+        <div class="decoracion">🌹</div>
+    </div>
+
+    <script>
+        function abrirCarta() {
+            // Oculta el sobre y muestra la carta
+            document.getElementById('envelope').style.display = 'none';
+            document.getElementById('miCarta').style.display = 'block';
+
+            // Inicia la lluvia de pétalos
+            setInterval(crearPetalo, 300);
+        }
+
+        function crearPetalo() {
+            const petal = document.createElement('div');
+            petal.innerHTML = '🌸'; // Puedes cambiarlo por 🌹 o ❤️
+            petal.classList.add('petal');
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.fontSize = Math.random() * 20 + 10 + 'px';
+            petal.style.animationDuration = Math.random() * 3 + 2 + 's';
+            petal.style.opacity = Math.random();
+            document.body.appendChild(petal);
+
+            setTimeout(() => { petal.remove(); }, 5000);
+        }
+    </script>
+</body>
+</html>
